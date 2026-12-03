@@ -7,6 +7,14 @@ from models.palestrante import Palestrante
 from dao.palestrante_dao import PalestranteDAO
 
 palestrante_bp = Blueprint("palestrante", __name__)
+from flask import session, redirect, url_for, flash
+
+@palestrante_bp.before_request
+def proteger_rotas():
+    if "usuario_logado" not in session:
+        flash("Você precisa estar logado para acessar esta página.")
+        return redirect(url_for("auth.login"))  # Ajuste aqui para o nome da sua rota de login
+
 
 
 # ===== ITEM 5 ========================================================

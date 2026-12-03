@@ -20,20 +20,19 @@ def exigir_login():
         return jsonify({"erro": "Autenticacao necessaria."}), 401
 
 
-@api_bp.route("/palestrantes", methods=["GET"])
-def listar():
-    lista = []
-
-    for palestrante in PalestranteDAO.listar():
-        lista.append(palestrante.para_dicionario())
-
-    return jsonify(lista)
 
 
 # ===== ITEM 7 ========================================================
 # Escreva aqui a rota GET /api/palestrantes/<id>, que devolve UM registro.
 # Se o id nao existir, a resposta e 404 com {"erro": "Palestrante nao encontrado."}.
 # =====================================================================
+@api_bp.route("/palestrantes/<int:id>", methods=["GET"])
+def buscar_palestrante(id):
+    palestrante = PalestranteDAO.buscar_por_id(id)
+    if palestrante:
+        return jsonify(palestrante.para_dicionario())
+    else:
+        return jsonify({"erro": "Palestrante nao encontrado."}), 404
 
 
 # ===== ITEM 9 ========================================================

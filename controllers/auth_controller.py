@@ -36,7 +36,8 @@ def cadastro():
         usuario = Usuario(
             nome=request.form["nome"],
             email=request.form["email"],
-            senha_hash=request.form["senha"]
+            senha_hash=generate_password_hash(request.form["senha"])
+
         )
         UsuarioDAO.salvar(usuario)
         flash("Conta criada. Faca login para continuar.")

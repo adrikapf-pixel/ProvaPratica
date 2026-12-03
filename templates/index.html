@@ -26,6 +26,12 @@
          - nao havendo nenhum, a frase:  Nenhum palestrante cadastrado.
        ================================================================== -->
 
+       {% if palestrantes|length > 0 %}
+       <p>{{ palestrantes|length }} registro(s).</p>
+        {% else %}
+       <p>Nenhum palestrante cadastrado.</p>
+        {% endif %}
+
   <ul id="lista">
     {% for item in palestrantes %}
       <li>

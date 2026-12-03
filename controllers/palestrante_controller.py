@@ -15,6 +15,7 @@ palestrante_bp = Blueprint("palestrante", __name__)
 # =====================================================================
 
 
+
 # Listagem (GET) e cadastro (POST) na mesma rota
 @palestrante_bp.route("/", methods=["GET", "POST"])
 def index():
@@ -37,22 +38,35 @@ def index():
     visitas += 1                         # Soma 1
     session["visitas"] = visitas         # Atualiza a sessão
     return render_template("index.html", palestrantes=PalestranteDAO.listar())
-    return render_template("index.html", palestrantes=PalestranteDAO.listar())
+    
 
 
 # Edicao - GET mostra o formulario preenchido
-@palestrante_bp.route("/editar/<int:id>", methods=["GET", "POST"])
-def editar(id):
-    palestrante = PalestranteDAO.buscar_por_id(id)
+#@palestrante_bp.route("/editar/<int:id>", methods=["GET", "POST"])
+#def editar(id):
+ #   palestrante = PalestranteDAO.buscar_por_id(id)
 
     # ===== ITEM 4 ====================================================
     # O formulario de edicao e enviado para esta rota por POST, mas nada
     # e gravado. Trate aqui o envio: grave a alteracao e volte a listagem.
     # =================================================================
+@palestrante_bp.route("/editar/<int:id>", methods=["GET", "POST"])
+def editar(id):
+    palestrante = PalestranteDAO.buscar_por_id(id)
+
+    if request.method == "POST":
+        palestrante.nome = request.form["nome"]
+        palestrante.tema = request.form["tema"]
+        palestrante.minutos = request.form["minutos"]
+
+        PalestranteDAO.salvar(palestrante)
+
+        flash("Palestrante atualizado.")
+        return redirect(url_for("palestrante.index"))
 
     return render_template("editar.html", palestrante=palestrante)
 
-
+    
 # Exclusao
 @palestrante_bp.route("/excluir/<int:id>", methods=["POST"])
 def excluir(id):

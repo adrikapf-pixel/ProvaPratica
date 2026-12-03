@@ -33,6 +33,10 @@ def index():
     # A chave deve se chamar "visitas". O template ja exibe o valor.
     # =================================================================
 
+    visitas = session.get("visitas", 0)  # Pega atual ou inicia em 0
+    visitas += 1                         # Soma 1
+    session["visitas"] = visitas         # Atualiza a sessão
+    return render_template("index.html", palestrantes=PalestranteDAO.listar())
     return render_template("index.html", palestrantes=PalestranteDAO.listar())
 
 
